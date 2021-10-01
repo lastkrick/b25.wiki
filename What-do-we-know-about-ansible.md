@@ -36,5 +36,8 @@ first tells ansible about 100 rpis in your infra and sets common user and passwo
 
 with second inventory ansible will try to connect to all hundred hosts using keys, also it declares groups for main and slave nodes.
 
+This command will run ansible ad-hoc command with simple module 'ping' which just check if remote node is accessible:
+`ansible -i inventory-password -m ping all`
+
 This command will run ansible ad-hoc command on all nodes defined in inventory 'inventory-password' and run module 'command' with argument 'free -m'(which actually will run this command)
-`ansible -i inventory-password -l all -m command -a "free -m"`
+`ansible -i inventory-password -m command -a "free -m" all`
